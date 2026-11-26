@@ -1,0 +1,6 @@
+name = "gaetz_gao"
+version = "0.1.0"
+defaultTargets = ["GaetzGao"]
+
+[[lean_lib]]
+name = "GaetzGao"

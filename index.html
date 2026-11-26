@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A Combinatorial Proof of the Gaetz–Gao Conjecture</title>
+  <meta name="description" content="Mattia Calzavara’s proof of Gaetz and Gao’s Conjecture 7 on strong q-log-concavity, with a four-page paper and a Lean 4 formalization.">
+  <link rel="canonical" href="https://mattiacalzavara.github.io/gaetz-gao-conjecture-proof/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mattiacalzavara.github.io/gaetz-gao-conjecture-proof/">
+  <meta property="og:title" content="A Combinatorial Proof of the Gaetz–Gao Conjecture">
+  <meta property="og:description" content="An inversion-preserving injection proves strong q-log-concavity. Read the four-page note and check the Lean 4 proof.">
+  <meta property="og:image" content="https://mattiacalzavara.github.io/gaetz-gao-conjecture-proof/assets/social-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The paper title and author, with an example of the minimum-preserving transfer.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+  <header class="site-header wrap">
+    <span class="author">Mattia Calzavara</span>
+    <nav aria-label="Project links">
+      <a href="#proof">Proof idea</a>
+      <a href="#verification">Lean 4</a>
+      <a href="https://github.com/MattiaCalzavara/gaetz-gao-conjecture-proof">GitHub ↗</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" aria-labelledby="title">
+      <p class="context">Conjecture 7 · Gaetz &amp; Gao</p>
+      <h1 id="title">A Combinatorial Proof of the <span>Gaetz–Gao</span> Conjecture on Strong <span><i>q</i>-Log-Concavity</span></h1>
+      <p class="summary">A transfer between the tails of two permutations preserves their descent sets and total inversion number. This gives a coefficientwise proof of strong <i>q</i>-log-concavity, including the diagonal inequalities.</p>
+      <div class="actions">
+        <a class="primary" href="paper/note.pdf">Read the paper <span>PDF</span></a>
+        <a class="secondary" href="https://github.com/MattiaCalzavara/gaetz-gao-conjecture-proof/blob/main/GaetzGao.lean">View the Lean theorem ↗</a>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="result">
+      <h2 id="result">The result</h2>
+      <p>Fix a finite nonempty descent set <i>S</i> with maximum <i>m</i>. For <i>k</i> ≥ 1, the polynomial <i>a</i><sub>k</sub>(<i>S</i>; <i>q</i>) weights permutations of {1, …, <i>m</i> + <i>k</i>} by their inversion numbers. It counts exactly the permutations with descent set <i>S</i> and all <i>k</i> largest values among the first <i>m</i> positions. The polynomials are nonzero exactly for 1 ≤ <i>k</i> ≤ <i>m</i>.</p>
+      <div class="equation">
+        <math display="block" aria-label="a sub i times a sub j minus a sub i minus one times a sub j plus one belongs to the nonnegative integer polynomials in q">
+          <mrow>
+            <msub><mi>a</mi><mi>i</mi></msub><msub><mi>a</mi><mi>j</mi></msub>
+            <mo>−</mo>
+            <msub><mi>a</mi><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></msub>
+            <msub><mi>a</mi><mrow><mi>j</mi><mo>+</mo><mn>1</mn></mrow></msub>
+            <mo>∈</mo><msub><mi>ℤ</mi><mrow><mo>≥</mo><mn>0</mn></mrow></msub>
+            <mo>[</mo><mi>q</mi><mo>]</mo>
+          </mrow>
+        </math>
+        <p>For every 1 ≤ <i>i</i> ≤ <i>j</i>.</p>
+      </div>
+      <p><a href="https://arxiv.org/abs/1912.04933v2">Original paper and Conjecture 7 ↗</a></p>
+    </section>
+
+    <section class="section" aria-labelledby="proof">
+      <h2 id="proof">How the transfer works</h2>
+      <p>Encode each permutation by the relative order of its prefix and the values in its increasing tail. The smallest tail value decides whether the junction is a descent, given the rank of the last prefix entry. Holding the minimum of the longer tail fixed lets the transfer preserve this descent.</p>
+      <figure class="transfer">
+        <div class="transfer-state">
+          <div class="transfer-label">Input tails</div>
+          <div>({3}, {<strong>3</strong>, 4, 5, 6})</div>
+        </div>
+        <span class="arrow" aria-hidden="true">→</span>
+        <div class="transfer-state">
+          <div class="transfer-label">Output tails</div>
+          <div>({2, 3}, {<strong>3</strong>, 5, 6})</div>
+        </div>
+        <figcaption>For <i>S</i> = {5, 6} and (<i>i</i>, <i>j</i>) = (2, 3), the minimum of the second tail stays at <strong>3</strong>. The removed value 4 becomes 2 in the first tail. With prefix pattern (1, 2, 4, 5, 6, 3) for both permutations, the total inversion number stays at 26.</figcaption>
+      </figure>
+      <p>The last maximum of a cumulative count determines the transferred value. The first maximum of the updated count recovers it, making the map injective. The shift in the transferred value compensates for the change in the two tail lengths.</p>
+    </section>
+
+    <section class="section" aria-labelledby="verification">
+      <h2 id="verification">Formal verification in Lean 4</h2>
+      <p><code>GaetzGao.conjecture7</code> proves the support statement and the inequality in every degree, with subtraction in the integers. The Lean 4.36.0 kernel rechecked all eight project modules. The main theorem uses the standard axioms <code>propext</code>, <code>Classical.choice</code>, and <code>Quot.sound</code>.</p>
+      <p class="links">
+        <a href="https://github.com/MattiaCalzavara/gaetz-gao-conjecture-proof#verify-the-theorem">Verification instructions ↗</a>
+        <a href="results/lean-verification.txt">Verification transcript</a>
+        <a href="https://github.com/MattiaCalzavara/gaetz-gao-conjecture-proof/blob/main/docs/computations.md">Computational checks ↗</a>
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer wrap">
+    <p>OpenAI’s Codex assisted with proof development, experiments, the Lean formalization, and the manuscript. The paper credits Krattenthaler’s subset injection as the basis for the transfer.</p>
+    <p>MSC 2020 · 05A05, 05A15, 05A30</p>
+  </footer>
+</body>
+</html>

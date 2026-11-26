@@ -1,0 +1,307 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage[expansion=false]{microtype}
+\usepackage[letterpaper,margin=1.18in,includehead]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A Combinatorial Proof of the Gaetz--Gao Conjecture on Strong q-Log-Concavity},
+  pdfauthor={Mattia Calzavara},pdfsubject={Algebraic combinatorics}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\DeclareMathOperator{\Des}{Des}
+\DeclareMathOperator{\inv}{inv}
+\newcommand{\Sym}{\mathfrak{S}}
+\newcommand{\NN}{\mathbb{Z}_{\ge 0}}
+\newcommand{\gbinom}[2]{\genfrac{[}{]}{0pt}{}{#1}{#2}_q}
+
+\begin{document}
+
+\title[The Gaetz--Gao conjecture]{A Combinatorial Proof of the Gaetz--Gao\\Conjecture on Strong \(q\)-Log-Concavity}
+\author{Mattia Calzavara}
+\subjclass[2020]{05A05, 05A15, 05A30}
+\keywords{Descent set, inversion number, strong \(q\)-log-concavity, Gaussian binomial coefficient}
+
+\begin{abstract}
+Gaetz and Gao conjectured that the coefficients \(a_k(S;q)\) in a Gaussian
+binomial expansion of the \(q\)-descent polynomial form a strongly
+\(q\)-log-concave sequence. We prove their conjecture by an injection on pairs
+of permutations that preserves the total number of inversions. Each permutation
+is encoded by the relative order of its prefix and the set of values in its
+increasing tail. Setting aside the smallest value of the longer tail permits
+a transfer between the two tails while preserving the prescribed descent at
+their junctions with the prefixes. The injection also gives the diagonal
+inequalities. The proof has been formalized in Lean~4.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and main result}
+
+Write \([n]=\{1,\ldots,n\}\). For a permutation \(\pi\in\Sym_n\), let
+\(\Des(\pi)=\{r\in[n-1]:\pi_r>\pi_{r+1}\}\), and let \(\inv(\pi)\)
+count the pairs \(r<s\) with \(\pi_r>\pi_s\). Fix a finite nonempty set
+\(S\) of positive integers with maximum \(m\). Gaetz and Gao
+\cite[Theorem~5]{GG} expanded the inversion enumerator of the permutations
+with descent set \(S\) as
+\[
+ D_S(n,q)=\sum_{\substack{\pi\in\Sym_n\\\Des(\pi)=S}}q^{\inv(\pi)}
+         =\sum_{k=0}^m a_k(S;q)\gbinom{n-m}{k}\qquad(n\ge m).
+\]
+Here \(\gbinom{r}{k}\) is the Gaussian binomial coefficient, taken to be
+zero for \(k>r\). At \(q=1\), Bencs proved log-concavity of the coefficients
+\(a_k(S;1)\) \cite{Bencs}. Gaetz and Gao established strong
+\(q\)-log-concavity for the coefficients of a second expansion and asked
+whether it also holds for the \(a_k(S;q)\) \cite[Theorem~6 and Conjecture~7]{GG}.
+Their example following the conjecture shows why a change of basis alone does
+not establish this for arbitrary coefficient sequences.
+
+We use their combinatorial description. For \(k\ge1\), let
+\(\mathcal A_k(S)\) be the set of permutations of \([m+k]\) with descent
+set exactly \(S\) in which all of \(m+1,\ldots,m+k\) occur among the first
+\(m\) entries. Then
+\begin{equation}\label{eq:ak}
+ a_k(S;q)=\sum_{\pi\in\mathcal A_k(S)}q^{\inv(\pi)},\qquad a_0(S;q)=0 .
+\end{equation}
+In particular, \(\mathcal A_k(S)\) is empty for \(k>m\). We write \(a_k\)
+when \(S\) is fixed.
+
+\begin{theorem}\label{thm:main}
+The support of \((a_k)_{k\ge0}\) is \([m]\). For every \(1\le i\le j\),
+\[
+             a_i a_j-a_{i-1}a_{j+1}\ \in\ \NN[q].
+\]
+\end{theorem}
+
+Thus the sequence has no internal zeros and satisfies the coefficientwise
+inequalities for \(i<j\) in \cite[\S1.2, (4)]{GG}, as well as those for
+\(i=j\). The point of the proof is to keep a particular descent while
+transferring one value between tails of different lengths.
+
+\section{Encoding admissible permutations}
+
+Fix \(1\le k\le m\). Since \(m\) is the last descent of a permutation in
+\(\mathcal A_k(S)\), its last \(k\) entries increase. Write
+\(T=\{t_1<\cdots<t_k\}\subseteq[m]\) for their values. Standardizing the
+first \(m\) entries, that is, replacing each by its rank among those entries,
+gives a permutation \(\sigma\in\Sym_m\). For a finite set \(T\) of integers,
+write \(s(T)=\sum_{t\in T}t\).
+
+\begin{lemma}\label{lem:encoding}
+This encoding is a bijection from \(\mathcal A_k(S)\) to the pairs
+\((\sigma,T)\in\Sym_m\times\binom{[m]}{k}\) satisfying
+\[
+       \Des(\sigma)=S\setminus\{m\},\qquad \min T\le \sigma_m .
+\]
+The inversion number of the associated permutation is
+\begin{equation}\label{eq:weight}
+ w(\sigma,T)=\inv(\sigma)+km+\binom{k+1}{2}-s(T).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+List the complement of \(T\) in \([m+k]\) as \(u_1<\cdots<u_m\).
+The unique candidate with code \((\sigma,T)\) is
+\[
+        (u_{\sigma_1},\ldots,u_{\sigma_m},t_1,\ldots,t_k).
+\]
+Its first \(m-1\) comparisons are those of \(\sigma\). Exactly
+\(t_1-1\) of the \(u\)'s lie below \(t_1\), so \(u_{\sigma_m}>t_1\) if
+and only if \(\sigma_m\ge t_1\). This gives both the junction condition
+and the inverse of the encoding.
+
+The tail entry \(t_r\) has \(m+k-t_r\) larger values in the permutation.
+Of these, \(k-r\) lie later in the tail. The remaining \(m+r-t_r\) give
+the inversions ending at \(t_r\). Summing over \(r\) and adding the
+inversions internal to the prefix gives \eqref{eq:weight}.
+\end{proof}
+
+\begin{corollary}\label{cor:support}
+For each \(k\in[m]\) the set \(\mathcal A_k(S)\) is nonempty.
+\end{corollary}
+\begin{proof}
+Cut the word \(1,\ldots,m\) after each \(r<m\) outside \(S\) and reverse
+each resulting block. Its descents are exactly the positions of
+\(S\setminus\{m\}\), since every value in a block is smaller than every
+value in the next block. For this prefix pattern take \(T=[k]\).
+Then \(\min T=1\le\sigma_m\), so Lemma~\ref{lem:encoding} applies.
+\end{proof}
+
+\section{A minimum-preserving transfer injection}
+
+Krattenthaler \cite[\S2]{Kratt} proved a coefficientwise inequality for
+Gaussian binomial coefficients by transferring an element between a pair
+of subsets and translating it by a fixed amount. For descent sets the
+minimum of the tail also enters the admissibility condition. We exclude
+one value from the counts that determine the transfer.
+
+\begin{lemma}\label{lem:transfer}
+Let \(2\le i\le j<m\) and put \(d=j-i+1\). There is an injection
+\[
+ \binom{[m]}{i-1}\times\binom{[m]}{j+1}
+       \longrightarrow \binom{[m]}{i}\times\binom{[m]}{j},
+       \qquad (A,B)\longmapsto(C,D),
+\]
+such that \(A\subsetneq C\), \(\min D=\min B\), and
+\begin{equation}\label{eq:mass}
+                 s(C)+s(D)=s(A)+s(B)-d .
+\end{equation}
+The two sets in each ordered pair may intersect.
+\end{lemma}
+
+\begin{proof}
+Set \(B^\circ=B\setminus\{\min B\}\) and \(A+d=\{a+d:a\in A\}\).
+For integers \(d\le t\le m+d\), define
+\[
+ f(t)=|(A+d)\cap[t]|-|B^\circ\cap[t]|.
+\]
+Since \(1\notin B^\circ\), we have \(f(d)\ge -(d-1)\), whereas
+\(f(m+d)=(i-1)-j=-d\). Let \(L\) be the last index at which \(f\)
+attains its maximum \(M\). Then \(L<m+d\). Each step changes \(f\) by
+at most one, so \(e=L+1\) satisfies \(f(e)=M-1\). A downward step
+requires \(e\in B^\circ\) and \(e\notin A+d\). Hence \(d<e\le m\) and
+\[
+        C=A\cup\{e-d\},\qquad D=B\setminus\{e\}
+\]
+have the required sizes. The removal leaves \(\min B\) in \(D\).
+The inserted value is \(d\) less than the removed value, proving
+\eqref{eq:mass}.
+
+To recover the input, compute the same function from \((C,D)\) and call
+it \(g\). Since \(\min D=\min B\), the two counts change at the same
+index, giving
+\[
+ g(t)=
+ \begin{cases}
+ f(t)   & (t<e),\\
+ f(t)+2 & (t\ge e).
+ \end{cases}
+\]
+Before \(e\), we have \(g(t)\le M\). From \(e\) onward, \(f(t)\le M-1\)
+by the choice of the \emph{last} maximum, with equality at \(e\).
+Consequently \(e\) is the \emph{first} maximum of \(g\). Removing \(e-d\)
+from \(C\) and adjoining \(e\) to \(D\) recovers \((A,B)\).
+\end{proof}
+
+\section{Proof of the conjecture}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Corollary~\ref{cor:support} and \eqref{eq:ak} give the asserted support.
+Suppose first that \(2\le i\le j<m\). Take an ordered pair in
+\(\mathcal A_{i-1}(S)\times\mathcal A_{j+1}(S)\), with codes
+\((\sigma,A)\) and \((\tau,B)\). Apply Lemma~\ref{lem:transfer} to
+\((A,B)\), and reconstruct the two permutations with codes
+\((\sigma,C)\) and \((\tau,D)\). These are admissible because
+\[
+ \min C\le\min A\le\sigma_m,\qquad \min D=\min B\le\tau_m .
+\]
+The two output permutations determine their codes by
+Lemma~\ref{lem:encoding}. Their tails then recover the input tails by
+Lemma~\ref{lem:transfer}, while their standardized prefixes are already
+\(\sigma\) and \(\tau\). This proves injectivity on ordered pairs,
+including when \(i=j\).
+
+It remains to check the degree. In the sum of the two weights
+\eqref{eq:weight}, the prefix contributions and the total tail length
+are fixed. The change in the triangular terms is
+\[
+ \binom{i+1}{2}+\binom{j+1}{2}
+       -\binom{i}{2}-\binom{j+2}{2}=i-(j+1)=-d.
+\]
+Equation~\eqref{eq:mass} gives the same change for the sum of the tail
+values, which occurs with a minus sign. Thus the total inversion number
+is preserved. For each \(h\), the coefficient of \(q^h\) in the
+difference counts the output pairs of total degree \(h\) outside the
+image. If \(i=1\) or \(j\ge m\), then \(a_{i-1}a_{j+1}=0\) and the
+claim follows from \eqref{eq:ak}.
+\end{proof}
+
+\begin{example}
+Take \(S=\{5,6\}\), \((i,j)=(2,3)\), and let both prefix patterns be
+\((1,2,4,5,6,3)\). The input tails \(A=\{3\}\) and \(B=\{3,4,5,6\}\)
+both meet the junction bound with equality. With \(d=2\) the values of
+\(f\) at \(t=2,\ldots,8\) are \(0,0,-1,-1,-2,-2,-2\). The transfer
+selects \(e=4\), giving \(C=\{2,3\}\) and \(D=\{3,5,6\}\).
+The two inversion numbers change from \(7,19\) to \(13,13\). Including
+\(\min B\) in the counts would instead select \(3\), leaving a second
+tail with minimum \(4>\tau_6\) and losing the descent at position~\(6\).
+\end{example}
+
+For a single descent \(S=\{m\}\), the prefix pattern is the identity and
+all \(k\)-subsets \(T\) occur. Subtracting \(k^2\) from \eqref{eq:weight}
+gives \(\sum_{r=1}^k(m-k+r-t_r)\). Its summands form a weakly decreasing
+sequence in \([0,m-k]\), and hence a partition in a \(k\)-by-\((m-k)\)
+rectangle. The parts recover \(t_r\) one at a time. The rectangle
+generating function therefore gives
+\[
+             a_k(\{m\};q)=q^{k^2}\gbinom{m}{k}\qquad(1\le k\le m).
+\]
+One can check the inequality in this case directly from
+\cite[Theorem~1]{Kratt}. Write \(G_r=\gbinom{m}{r}\) and
+\(N=i(m-i)+j(m-j)\). For the interior indices above, the products
+\(G_iG_j\) and \(G_{i-1}G_{j+1}\) are palindromic of degrees \(N\) and
+\(N-2d\), respectively. Reversing \(G_iG_j-G_{i-1}G_{j+1}\) in degree
+\(N\) gives \(G_iG_j-q^{2d}G_{i-1}G_{j+1}\) with nonnegative
+coefficients. Multiplying by \(q^{i^2+j^2}\) gives the desired difference.
+
+\section{Formal verification in Lean 4}
+
+The accompanying Lean development takes the permutation sum
+\eqref{eq:ak} as its definition of \(a_k\). The identification of that
+sum with the Gaussian expansion is Theorem~5 of \cite{GG}.
+In Lean, positions and values start at zero. A descent at adjacent
+indices \(p,p+1\) is recorded as the member \(p+1\) of \(S\).
+The predicate \texttt{Admissible} requires the suffix values to be
+less than \(m\), and the permutation type fixes all entries outside its
+finite range to zero. The list counted by \texttt{coeff m S k h}
+contains each admissible permutation with \(h\) inversions exactly once.
+
+The declaration \texttt{GaetzGao.conjecture7} asserts the support in \(k\)
+and the integer inequality in every degree \(h\). Its product coefficient
+is the finite Cauchy sum over \(r=0,\ldots,h\). The lemma
+\texttt{weight\_identity} proves \eqref{eq:weight} in zero-based
+coordinates, \texttt{switch\_injective} proves recovery of the input
+tails, and \texttt{pair\_transfer} lifts the transfer to pairs of
+permutations of a fixed total degree.
+
+The sources build with Lean~4.36.0 and its standard library. A clean
+build followed by \texttt{leanchecker} rechecked all eight project
+modules. The axiom report for the main theorem lists
+\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+Build commands, the verification transcript, and the finite enumeration
+experiments are included in the
+\href{https://github.com/MattiaCalzavara/gaetz-gao-conjecture-proof}{companion repository}.
+
+\section{AI disclosure and acknowledgments}
+
+OpenAI's Codex assisted in developing the combinatorial proof, implementing
+the enumeration experiments, constructing and checking the Lean formalization,
+and drafting this manuscript. The transfer in Lemma~\ref{lem:transfer}
+builds on Krattenthaler's subset injection. The author gratefully acknowledges
+the work of Gaetz and Gao in formulating the conjecture and giving the
+permutation interpretation that makes this proof possible.
+
+\begin{thebibliography}{9}
+
+\bibitem{Bencs}
+F. Bencs, \emph{Some coefficient sequences related to the descent
+polynomial}, European J. Combin. \textbf{98} (2021), article 103396.
+\href{https://doi.org/10.1016/j.ejc.2021.103396}{doi:10.1016/j.ejc.2021.103396}.
+
+\bibitem{GG}
+C. Gaetz and Y. Gao, \emph{On \(q\)-analogs of descent and peak polynomials},
+European J. Combin. \textbf{97} (2021), article 103397.
+\href{https://doi.org/10.1016/j.ejc.2021.103397}{doi:10.1016/j.ejc.2021.103397}.
+Theorem and conjecture numbers follow
+\href{https://arxiv.org/abs/1912.04933v2}{arXiv:1912.04933v2}.
+
+\bibitem{Kratt}
+C. Krattenthaler, \emph{On the \(q\)-log-concavity of Gaussian binomial
+coefficients}, Monatsh. Math. \textbf{107} (1989), 333--339.
+\href{https://www.mat.univie.ac.at/~kratt/artikel/q-log.pdf}{Author's copy}.
+
+\end{thebibliography}
+\end{document}

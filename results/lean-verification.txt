@@ -1,0 +1,62 @@
+Gaetz–Gao Conjecture 7 | Lean verification
+Clean build from sources, with an initially empty build directory.
+
+SHA-256 of the inputs
+582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a  lean-toolchain
+c1458a34bb6f8481c4d9de2d2216f7ebcc757b35403bf5fabfdf1a69da319c6d  lakefile.toml
+d5cd152d9c44adffe821d66b60f6448e4d88a2bcf53f9d56672f949855083aec  lake-manifest.json
+ceba3efe49474779dc67685124b7c9c46f6be5715dda75ca5922b532a89f257e  Audit.lean
+d572101ecfe8c7699b403c8387aa7d801994267006f58de4e6ccb82b26c34934  GaetzGao.lean
+7d093f60f9d3caf9f5ea4b102308e35958513a87ccafc81f776ac1fc7a499543  GaetzGao/Coefficients.lean
+95aa6965e80a7a74efab77ab24b66a2d85fac26d067cc17f65fa5340a67adc8c  GaetzGao/Counting.lean
+aa41d7d6e656aeca7792a2a07029b74dd32eb718d9d045ffee180371f74be0f6  GaetzGao/Encoding.lean
+9f4a173a941b731d9ce6603cfa4963d55a94e5e4898a50b894126abdb54bcd8c  GaetzGao/Injection.lean
+e08eb213e50af1fa0b24640cd4ee02829af9bf4e08a53f72d674ce8a60d35370  GaetzGao/Support.lean
+df89822cd5991679f87cfa75688c32dba925f294f7d353857a5b71252920474c  GaetzGao/Transfer.lean
+a20d63b4413938fb0b5b1a17a31e0b29fbcc83ead252b4fbc6d105929f32c357  GaetzGao/Words.lean
+
+$ lake env lean --version
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Exit status 0
+
+$ lake build
+✔ [2/18] Built GaetzGao.Counting (2.7s)
+✔ [4/18] Built GaetzGao.Words (468ms)
+✔ [6/18] Built GaetzGao.Transfer (503ms)
+✔ [8/18] Built GaetzGao.Encoding (410ms)
+✔ [10/18] Built GaetzGao.Injection (315ms)
+✔ [12/18] Built GaetzGao.Coefficients (277ms)
+✔ [14/18] Built GaetzGao.Support (318ms)
+✔ [16/18] Built GaetzGao (272ms)
+Build completed successfully (18 jobs).
+Exit status 0
+
+$ lake env lean Audit.lean
+GaetzGao.conjecture7 (m : Nat) (S : Nat → Prop) (G : GaetzGao.DescentSet m S) :
+  (∀ (k : Nat), (∃ h, 0 < GaetzGao.coeff m S k h) ↔ 1 ≤ k ∧ k ≤ m) ∧
+    ∀ (i j : Nat),
+      1 ≤ i →
+        i ≤ j → ∀ (h : Nat), 0 ≤ ↑(GaetzGao.productCoeff m S i j h) - ↑(GaetzGao.productCoeff m S (i - 1) (j + 1) h)
+'GaetzGao.conjecture7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaetzGao.switch_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaetzGao.weight_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaetzGao.pair_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaetzGao.interior_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaetzGao.support_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaetzGao.coeff_zero_above_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit status 0
+
+$ lake env leanchecker -v GaetzGao
+replaying GaetzGao
+replaying GaetzGao.Encoding
+replaying GaetzGao.Counting
+replaying GaetzGao.Coefficients
+replaying GaetzGao.Injection
+replaying GaetzGao.Words
+replaying GaetzGao.Support
+replaying GaetzGao.Transfer
+Exit status 0
+
+$ lake env leanchecker --fresh -v GaetzGao
+replaying GaetzGao with --fresh
+Exit status 0

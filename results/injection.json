@@ -1,0 +1,79 @@
+{
+  "parameters": {
+    "schema": 2,
+    "suite": "injection",
+    "min_m": 1,
+    "max_m": 9,
+    "block_size": 1,
+    "selection": "all interior tail pairs for each m",
+    "order": "increasing m, i and j, then A and B in lexicographic order",
+    "seed": null
+  },
+  "blocks": [
+    {
+      "m": 1,
+      "encodings": 1,
+      "admissible_encodings": 1,
+      "strict_pairs": 0,
+      "diagonal_pairs": 0
+    },
+    {
+      "m": 2,
+      "encodings": 6,
+      "admissible_encodings": 5,
+      "strict_pairs": 0,
+      "diagonal_pairs": 0
+    },
+    {
+      "m": 3,
+      "encodings": 42,
+      "admissible_encodings": 34,
+      "strict_pairs": 0,
+      "diagonal_pairs": 3
+    },
+    {
+      "m": 4,
+      "encodings": 360,
+      "admissible_encodings": 294,
+      "strict_pairs": 4,
+      "diagonal_pairs": 22
+    },
+    {
+      "m": 5,
+      "encodings": 3720,
+      "admissible_encodings": 3096,
+      "strict_pairs": 40,
+      "diagonal_pairs": 110
+    },
+    {
+      "m": 6,
+      "encodings": 45360,
+      "admissible_encodings": 38520,
+      "strict_pairs": 257,
+      "diagonal_pairs": 480
+    },
+    {
+      "m": 7,
+      "encodings": 0,
+      "admissible_encodings": 0,
+      "strict_pairs": 1372,
+      "diagonal_pairs": 1981
+    },
+    {
+      "m": 8,
+      "encodings": 0,
+      "admissible_encodings": 0,
+      "strict_pairs": 6666,
+      "diagonal_pairs": 7980
+    },
+    {
+      "m": 9,
+      "encodings": 0,
+      "admissible_encodings": 0,
+      "strict_pairs": 30714,
+      "diagonal_pairs": 31788
+    }
+  ],
+  "next_block": null,
+  "record_sha256": "daa64756524a9bf7984975767eeec3301df47afc5b3d48264f2a2bf1b726c2d7"
+}
