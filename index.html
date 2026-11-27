@@ -1,85 +1,107 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-  <meta http-equiv="Content-Style-Type" content="text/css">
-  <title></title>
-  <meta name="Description" content="Mattia Calzavara’s proof of Gaetz and Gao’s Conjecture 7 on strong q-log-concavity, with a four-page paper and a Lean 4 formalization.">
-  <meta name="Generator" content="Cocoa HTML Writer">
-  <meta name="CocoaVersion" content="2685.7">
-  <style type="text/css">
-    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Times; -webkit-text-stroke: #000000}
-    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Times; color: #0000e9; -webkit-text-stroke: #0000e9}
-    p.p3 {margin: 0.0px 0.0px 12.0px 0.0px; font: 12.0px Times; -webkit-text-stroke: #000000}
-    p.p6 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px 'STIX Two Math'; -webkit-text-stroke: #000000}
-    p.p7 {margin: 0.0px 0.0px 0.0px 0.0px; font: 9.0px 'STIX Two Math'; -webkit-text-stroke: #000000}
-    p.p8 {margin: 0.0px 0.0px 12.0px 0.0px; font: 12.0px Times; color: #0000e9; -webkit-text-stroke: #0000e9}
-    p.p9 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px 'Times New Roman'; -webkit-text-stroke: #000000}
-    span.s1 {font-kerning: none}
-    span.s2 {text-decoration: underline ; font-kerning: none}
-    span.s3 {font-kerning: none; color: #000000; -webkit-text-stroke: 0px #000000}
-    span.s4 {text-decoration: underline ; font-kerning: none; -webkit-text-stroke: 0px #0000e9}
-    span.s5 {font: 12.0px 'Songti SC'; text-decoration: underline ; font-kerning: none; -webkit-text-stroke: 0px #0000e9}
-    span.s6 {font: 10.0px Times; font-kerning: none}
-    span.s7 {font: 12.0px 'Songti SC'; text-decoration: underline ; font-kerning: none}
-    span.s8 {font: 13.0px Menlo; font-kerning: none}
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A Combinatorial Proof of the Gaetz–Gao Conjecture | Mattia Calzavara</title>
+  <meta name="description" content="Mattia Calzavara’s proof of Gaetz and Gao’s Conjecture 7 on strong q-log-concavity, with a four-page paper and a Lean 4 formalization.">
+  <style>
+    :root { color-scheme: light; --ink: #192536; --muted: #526174; --accent: #205a90; --line: #dce3eb; --soft: #f5f8fb; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: #fff; color: var(--ink); font: 17px/1.65 Georgia, 'Times New Roman', serif; }
+    .wrap { width: min(900px, calc(100% - 40px)); margin-inline: auto; }
+    header { border-bottom: 1px solid var(--line); }
+    header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-block: 20px; }
+    .author { font-weight: bold; }
+    nav { display: flex; flex-wrap: wrap; gap: 18px; font: 14px/1.5 system-ui, sans-serif; }
+    a { color: var(--accent); text-underline-offset: 3px; overflow-wrap: anywhere; }
+    a:hover { text-decoration-thickness: 2px; }
+    .hero { padding-block: 54px 34px; }
+    .eyebrow { font: 600 13px/1.5 system-ui, sans-serif; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+    h1 { font-size: clamp(29px, 5vw, 43px); line-height: 1.16; margin: 12px 0 20px; letter-spacing: -.025em; }
+    h2 { font-size: 26px; line-height: 1.25; margin: 0 0 18px; }
+    p { margin: 0 0 16px; }
+    .lead { font-size: 19px; color: var(--muted); }
+    .doi { font: 14px/1.6 system-ui, sans-serif; margin-bottom: 20px; }
+    .links { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; font: 14px/1.5 system-ui, sans-serif; }
+    .primary { background: var(--accent); color: white; border-radius: 6px; padding: 10px 14px; text-decoration: none; }
+    .primary:hover { background: #184773; }
+    section { padding-block: 30px; border-top: 1px solid var(--line); scroll-margin-top: 20px; }
+    .formula { background: var(--soft); border: 1px solid var(--line); border-radius: 8px; padding: 22px 14px; margin: 20px 0; text-align: center; overflow-x: auto; font-size: clamp(18px, 3.5vw, 25px); }
+    .formula sub { font-size: .7em; }
+    .example { border: 1px solid var(--line); background: var(--soft); border-radius: 8px; padding: 20px; margin: 20px 0; }
+    .transfer { display: grid; grid-template-columns: 1fr auto 1fr; gap: 16px; align-items: center; text-align: center; margin-bottom: 16px; }
+    .transfer-label { font: 600 12px/1.5 system-ui, sans-serif; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+    .tail { font-size: 21px; }
+    .arrow { color: var(--accent); font-size: 26px; }
+    .example p { margin-bottom: 0; }
+    code { font: .85em ui-monospace, SFMono-Regular, Consolas, monospace; overflow-wrap: anywhere; }
+    footer { border-top: 1px solid var(--line); padding-block: 24px 40px; color: var(--muted); font-size: 14px; }
+    @media (max-width: 520px) { .hero { padding-top: 34px; } .transfer { grid-template-columns: 1fr; gap: 8px; } .arrow { transform: rotate(90deg); } }
   </style>
 </head>
 <body>
-<p class="p1"><span class="s1">Mattia Calzavara</span></p>
-<p class="p2"><span class="s2">Proof idea</span><span class="s3"> </span><span class="s2">Lean 4</span><span class="s3"> <a href="https://github.com/MattiaCalzavara/gaetz-gao-conjecture-proof"><span class="s4">GitHub </span><span class="s5">↗</span></a></span></p>
-<p class="p3"><span class="s1">Conjecture 7 · Gaetz &amp; Gao</span></p>
+  <header>
+    <div class="wrap">
+      <div class="author">Mattia Calzavara</div>
+      <nav aria-label="Main navigation">
+        <a href="#proof">Proof idea</a>
+        <a href="#lean">Lean 4</a>
+        <a href="https://github.com/MattiaCalzavara/gaetz-gao-conjecture-proof">GitHub ↗</a>
+      </nav>
+    </div>
+  </header>
 
-<h1 style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px Times; -webkit-text-stroke: #000000"><span class="s1"><b>A Combinatorial Proof of the Gaetz–Gao Conjecture on Strong </b><b><i>q</i></b><b>-Log-Concavity</b></span></h1>
-<p>
-  <strong>Published preprint:</strong>
-  <a href="https://doi.org/10.5281/zenodo.24584345"
-     target="_blank" rel="noopener noreferrer">
-    Zenodo — DOI: 10.5281/zenodo.24584345
-  </a>
-</p>
-<p class="p3"><span class="s1">A transfer between the tails of two permutations preserves their descent sets and total inversion number. This gives a coefficientwise proof of strong <i>q</i>-log-concavity, including the diagonal inequalities.</span></p>
-<a href="https://doi.org/10.5281/zenodo.24584345"
-   target="_blank" rel="noopener noreferrer">
-  Read the preprint on Zenodo ↗
-</a></span><span class="s3"> <a href="https://github.com/MattiaCalzavara/gaetz-gao-conjecture-proof/blob/main/GaetzGao.lean"><span class="s4">View the Lean theorem </span><span class="s5">↗</span></a></span></p>
-<h2 style="margin: 0.0px 0.0px 14.9px 0.0px; font: 18.0px Times; -webkit-text-stroke: #000000"><span class="s1"><b>The result</b></span></h2>
-<p class="p3"><span class="s1">Fix a finite nonempty descent set <i>S</i> with maximum <i>m</i>. For <i>k</i> ≥ 1, the polynomial <i>a</i></span><span class="s6"><sub>k</sub></span><span class="s1">(<i>S</i>; <i>q</i>) weights permutations of {1, …, <i>m</i> + <i>k</i>} by their inversion numbers. It counts exactly the permutations with descent set <i>S</i> and all <i>k</i> largest values among the first <i>m</i> positions. The polynomials are nonzero exactly for 1 ≤ <i>k</i> ≤ <i>m</i>.</span></p>
-<p class="p6"><span class="s1">a</span></p>
-<p class="p7"><span class="s1">i</span></p>
-<p class="p6"><span class="s1">a</span></p>
-<p class="p7"><span class="s1">j</span></p>
-<p class="p6"><span class="s1">−</span></p>
-<p class="p6"><span class="s1">a</span></p>
-<p class="p7"><span class="s1">i</span></p>
-<p class="p7"><span class="s1">−</span></p>
-<p class="p7"><span class="s1">1</span></p>
-<p class="p6"><span class="s1">a</span></p>
-<p class="p7"><span class="s1">j</span></p>
-<p class="p7"><span class="s1">+</span></p>
-<p class="p7"><span class="s1">1</span></p>
-<p class="p6"><span class="s1">∈</span></p>
-<p class="p6"><span class="s1">ℤ</span></p>
-<p class="p7"><span class="s1">≥</span></p>
-<p class="p7"><span class="s1">0</span></p>
-<p class="p6"><span class="s1">[</span></p>
-<p class="p6"><span class="s1">q</span></p>
-<p class="p6"><span class="s1">]</span></p>
-<p class="p3"><span class="s1">For every 1 ≤ <i>i</i> ≤ <i>j</i>.</span></p>
-<p class="p8"><span class="s2"><a href="https://arxiv.org/abs/1912.04933v2">Original paper and Conjecture 7 <span class="s7">↗</span></a></span></p>
-<h2 style="margin: 0.0px 0.0px 14.9px 0.0px; font: 18.0px Times; -webkit-text-stroke: #000000"><span class="s1"><b>How the transfer works</b></span></h2>
-<p class="p3"><span class="s1">Encode each permutation by the relative order of its prefix and the values in its increasing tail. The smallest tail value decides whether the junction is a descent, given the rank of the last prefix entry. Holding the minimum of the longer tail fixed lets the transfer preserve this descent.</span></p>
-<p class="p1"><span class="s1">Input tails</span></p>
-<p class="p1"><span class="s1">({3}, {<b>3</b>, 4, 5, 6})</span></p>
-<p class="p9"><span class="s1">→</span></p>
-<p class="p1"><span class="s1">Output tails</span></p>
-<p class="p1"><span class="s1">({2, 3}, {<b>3</b>, 5, 6})</span></p>
-<p class="p1"><span class="s1">For <i>S</i> = {5, 6} and (<i>i</i>, <i>j</i>) = (2, 3), the minimum of the second tail stays at <b>3</b>. The removed value 4 becomes 2 in the first tail. With prefix pattern (1, 2, 4, 5, 6, 3) for both permutations, the total inversion number stays at 26.</span></p>
-<p class="p3"><span class="s1">The last maximum of a cumulative count determines the transferred value. The first maximum of the updated count recovers it, making the map injective. The shift in the transferred value compensates for the change in the two tail lengths.</span></p>
-<h2 style="margin: 0.0px 0.0px 14.9px 0.0px; font: 18.0px Times; -webkit-text-stroke: #000000"><span class="s1"><b>Formal verification in Lean 4</b></span></h2>
-<p class="p3"><span class="s8">GaetzGao.conjecture7</span><span class="s1"> proves the support statement and the inequality in every degree, with subtraction in the integers. The Lean 4.36.0 kernel rechecked all eight project modules. The main theorem uses the standard axioms </span><span class="s8">propext</span><span class="s1">, </span><span class="s8">Classical.choice</span><span class="s1">, and </span><span class="s8">Quot.sound</span><span class="s1">.</span></p>
-<p class="p8"><span class="s2"><a href="https://github.com/MattiaCalzavara/gaetz-gao-conjecture-proof#verify-the-theorem">Verification instructions <span class="s7">↗</span></a></span><span class="s3"> <a href="file:///Users/mattiacalzavara/Desktop/Congetture/gaetz-gao-07/gaetz-gao-conjecture-proof/results/lean-verification.txt"><span class="s4">Verification transcript</span></a> <a href="https://github.com/MattiaCalzavara/gaetz-gao-conjecture-proof/blob/main/docs/computations.md"><span class="s4">Computational checks </span><span class="s5">↗</span></a></span></p>
-<p class="p3"><span class="s1">OpenAI’s Codex assisted with proof development, experiments, the Lean formalization, and the manuscript. The paper credits Krattenthaler’s subset injection as the basis for the transfer.</span></p>
-<p class="p3"><span class="s1">MSC 2020 · 05A05, 05A15, 05A30</span></p>
+  <main class="wrap">
+    <div class="hero">
+      <div class="eyebrow">Conjecture 7 · Gaetz &amp; Gao</div>
+      <h1>A Combinatorial Proof of the Gaetz–Gao Conjecture on Strong <i>q</i>-Log-Concavity</h1>
+      <p class="doi"><strong>Preprint on Zenodo:</strong> <a href="https://doi.org/10.5281/zenodo.24584345" target="_blank" rel="noopener noreferrer">DOI: 10.5281/zenodo.24584345 ↗</a></p>
+      <p class="lead">A transfer between the tails of two permutations preserves their descent sets and total inversion number. This gives a coefficientwise proof of strong <i>q</i>-log-concavity, including the diagonal inequalities.</p>
+      <div class="links">
+        <a class="primary" href="https://doi.org/10.5281/zenodo.24584345" target="_blank" rel="noopener noreferrer">Read the preprint on Zenodo ↗</a>
+        <a href="https://github.com/MattiaCalzavara/gaetz-gao-conjecture-proof/blob/main/GaetzGao.lean">View the Lean theorem ↗</a>
+      </div>
+    </div>
+
+    <section id="result">
+      <h2>The result</h2>
+      <p>Fix a finite nonempty descent set <i>S</i> with maximum <i>m</i>. For <i>k</i> ≥ 1, the polynomial <i>a</i><sub>k</sub>(<i>S</i>; <i>q</i>) weights permutations of {1, …, <i>m</i> + <i>k</i>} by their inversion numbers. It counts exactly the permutations with descent set <i>S</i> and all <i>k</i> largest values among the first <i>m</i> positions. The polynomials are nonzero exactly for 1 ≤ <i>k</i> ≤ <i>m</i>.</p>
+      <div class="formula"><i>a</i><sub>i</sub><i>a</i><sub>j</sub> − <i>a</i><sub>i−1</sub><i>a</i><sub>j+1</sub> ∈ ℤ<sub>≥0</sub>[<i>q</i>]</div>
+      <p>For every 1 ≤ <i>i</i> ≤ <i>j</i>.</p>
+      <div class="links"><a href="https://arxiv.org/abs/1912.04933v2">Original paper and Conjecture 7 ↗</a></div>
+    </section>
+
+    <section id="proof">
+      <h2>How the transfer works</h2>
+      <p>Encode each permutation by the relative order of its prefix and the values in its increasing tail. The smallest tail value decides whether the junction is a descent, given the rank of the last prefix entry. Holding the minimum of the longer tail fixed lets the transfer preserve this descent.</p>
+      <div class="example">
+        <div class="transfer">
+          <div><div class="transfer-label">Input tails</div><div class="tail">({3}, {<b>3</b>, 4, 5, 6})</div></div>
+          <div class="arrow" aria-hidden="true">→</div>
+          <div><div class="transfer-label">Output tails</div><div class="tail">({2, 3}, {<b>3</b>, 5, 6})</div></div>
+        </div>
+        <p>For <i>S</i> = {5, 6} and (<i>i</i>, <i>j</i>) = (2, 3), the minimum of the second tail stays at <b>3</b>. The removed value 4 becomes 2 in the first tail. With prefix pattern (1, 2, 4, 5, 6, 3) for both permutations, the total inversion number stays at 26.</p>
+      </div>
+      <p>The last maximum of a cumulative count determines the transferred value. The first maximum of the updated count recovers it, making the map injective. The shift in the transferred value compensates for the change in the two tail lengths.</p>
+    </section>
+
+    <section id="lean">
+      <h2>Formal verification in Lean 4</h2>
+      <p><code>GaetzGao.conjecture7</code> proves the support statement and the inequality in every degree, with subtraction in the integers. The Lean 4.36.0 kernel rechecked all eight project modules. The main theorem uses the standard axioms <code>propext</code>, <code>Classical.choice</code>, and <code>Quot.sound</code>.</p>
+      <div class="links">
+        <a href="https://github.com/MattiaCalzavara/gaetz-gao-conjecture-proof#verify-the-theorem">Verification instructions ↗</a>
+        <a href="https://github.com/MattiaCalzavara/gaetz-gao-conjecture-proof/blob/main/results/lean-verification.txt">Verification transcript ↗</a>
+        <a href="https://github.com/MattiaCalzavara/gaetz-gao-conjecture-proof/blob/main/docs/computations.md">Computational checks ↗</a>
+      </div>
+    </section>
+
+    <section aria-label="Disclosure">
+      <p>OpenAI’s Codex assisted with proof development, experiments, the Lean formalization, and the manuscript. The paper credits Krattenthaler’s subset injection as the basis for the transfer.</p>
+      <p>This preprint has not yet undergone independent peer review.</p>
+    </section>
+  </main>
+  <footer><div class="wrap">MSC 2020 · 05A05, 05A15, 05A30</div></footer>
 </body>
 </html>
