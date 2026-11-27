@@ -4,6 +4,8 @@
 
 [Project website](https://mattiacalzavara.github.io/gaetz-gao-conjecture-proof/) · [Read the paper (PDF)](paper/note.pdf) · [LaTeX source](paper/note.tex) · [Formal theorem](GaetzGao.lean)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24584345.svg)](https://doi.org/10.5281/zenodo.24584345)
+
 For a finite nonempty descent set $S$ with maximum $m$, let $a_k(S;q)$ be the inversion generating polynomial of the permutations of $[m+k]$ with descent set $S$ and all $k$ largest values among the first $m$ entries. The paper proves that these polynomials have support $1\le k\le m$ and that, for every $1\le i\le j$,
 
 $$
